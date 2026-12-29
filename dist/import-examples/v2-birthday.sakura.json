@@ -1,0 +1,43 @@
+{
+  "format": "sakura-plans",
+  "version": 2,
+  "collection_id": "v2-birthday",
+  "collection_name": "Sakura · every type",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "title": "Mei’s birthday",
+      "description": "Plain-text private notes.",
+      "alert_mode": "notification",
+      "sound": "inherit",
+      "escalate": true,
+      "entry_id": "birthday",
+      "type": "birthday",
+      "date": "2026-11-30",
+      "reminders": [
+        {
+          "when": "before",
+          "value": 3,
+          "unit": "days",
+          "alert_mode": "notification"
+        },
+        {
+          "when": "before",
+          "value": 1,
+          "unit": "days"
+        },
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds",
+          "alert_mode": "notification"
+        }
+      ],
+      "repeat": {
+        "unit": "years",
+        "every": 1,
+        "count": 0
+      }
+    }
+  ]
+}

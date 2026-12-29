@@ -1,0 +1,1 @@
+{"name":"sakura-planner","private":true,"version":"1.21.0","scripts":{"test":"node --test tests/*.test.mjs","preview":"node preview.mjs"}}

@@ -1,0 +1,9 @@
+import test from'node:test';import assert from'node:assert/strict';import{createRequire}from'node:module';const require=createRequire(import.meta.url),S=require('../dist/stopwatch.js');
+const clock=(mono,wall=100000,id='boot1')=>({mono,wall,id});
+test('stopwatch uses monotonic time despite wall-clock jumps',()=>{const s=S.start(S.empty(),clock(10));assert.equal(S.elapsed(s,clock(2010,1)),2000);assert.equal(S.elapsed(s,clock(3010,999999999)),3000);});
+test('pause and continue excludes paused time and preserves hundredths',()=>{let s=S.start(S.empty(),clock(0));s=S.pause(s,clock(1234));assert.equal(S.elapsed(s,clock(10000)),1234);s=S.start(s,clock(12000));assert.equal(S.elapsed(s,clock(14000)),3234);assert.equal(S.format(3234),'00:00:03.23');});
+test('minimizing or process reload does not restart stopwatch',()=>{const s=S.restore(JSON.parse(JSON.stringify(S.start(S.empty(),clock(100)))));assert.equal(S.elapsed(s,clock(6100)),6000);assert.equal(s.running,true);assert.equal(s.engaged,true);});
+test('reboot recovery uses wall deadline with nonnegative fallback',()=>{const s=S.start(S.empty(),clock(100,100000));assert.equal(S.elapsed(s,clock(100,107000,'boot2')),7000);assert.equal(S.elapsed(s,clock(100,90000,'boot2')),0);});
+test('laps capture totals and reset clears elapsed and laps',()=>{let s=S.start(S.empty(),clock(0));s=S.lap(s,clock(1500));s=S.lap(s,clock(3800));assert.deepEqual(s.laps,[3800,1500]);s=S.reset();assert.equal(s.running,false);assert.equal(S.elapsed(s,clock(9000)),0);assert.deepEqual(s.laps,[]);});
+test('corrupt stopwatch storage recovers safely',()=>{assert.deepEqual(S.restore({version:1,elapsedMs:-1}),S.empty());assert.equal(S.restore({version:1,elapsedMs:0,running:true}).running,false);});
+test('display includes hours and hundredths beyond one hour',()=>{assert.equal(S.format(3661234),'01:01:01.23');});

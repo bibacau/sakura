@@ -1,0 +1,28 @@
+{
+  "format": "sakura-plans",
+  "version": 1,
+  "collection_id": "monthly",
+  "collection_name": "monthly",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "entry_id": "assignment-review",
+      "type": "date_time",
+      "title": "Review assignment",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "repeat": {
+        "unit": "months",
+        "every": 1,
+        "count": 10
+      }
+    }
+  ]
+}

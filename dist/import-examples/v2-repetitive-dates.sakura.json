@@ -1,0 +1,38 @@
+{
+  "format": "sakura-plans",
+  "version": 2,
+  "collection_id": "v2-repetitive-dates",
+  "collection_name": "Sakura · every type",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "title": "A little plan",
+      "description": "Plain-text private notes.",
+      "alert_mode": "music",
+      "sound": "blossom",
+      "escalate": true,
+      "entry_id": "selected-dates",
+      "type": "repetitive",
+      "date": "2026-11-30",
+      "time": "09:00",
+      "schedule": {
+        "mode": "dates",
+        "include_dates": [
+          "2026-11-30",
+          "2026-12-02",
+          "2026-12-04"
+        ],
+        "exclude_dates": [],
+        "count": 0
+      },
+      "paused": true,
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ]
+    }
+  ]
+}

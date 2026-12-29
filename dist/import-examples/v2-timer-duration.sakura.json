@@ -1,0 +1,23 @@
+{
+  "format": "sakura-plans",
+  "version": 2,
+  "collection_id": "v2-timer-duration",
+  "collection_name": "Sakura · every type",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "title": "A little plan",
+      "description": "Plain-text private notes.",
+      "alert_mode": "music",
+      "sound": "blossom",
+      "escalate": true,
+      "entry_id": "duration-timer",
+      "type": "timer",
+      "timer": {
+        "mode": "duration",
+        "value": 25,
+        "unit": "minutes"
+      }
+    }
+  ]
+}

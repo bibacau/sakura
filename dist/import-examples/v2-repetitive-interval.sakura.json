@@ -1,0 +1,32 @@
+{
+  "format": "sakura-plans",
+  "version": 2,
+  "collection_id": "v2-repetitive-interval",
+  "collection_name": "Sakura · every type",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "title": "A little plan",
+      "description": "Plain-text private notes.",
+      "alert_mode": "music",
+      "sound": "blossom",
+      "escalate": true,
+      "entry_id": "interval-alarm",
+      "type": "repetitive",
+      "schedule": {
+        "mode": "interval",
+        "value": 2,
+        "unit": "hours",
+        "count": 0
+      },
+      "paused": false,
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ]
+    }
+  ]
+}

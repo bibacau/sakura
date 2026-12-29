@@ -1,0 +1,22 @@
+Generate one valid Sakura external JSON collection, with no Markdown fences, comments, code or extra fields. Use the attached SAKURA-IMPORT-GUIDE.md, sakura-plans.schema.json and examples as authoritative. Ask for missing dates, timezone or intended timer duration/target; do not guess private preferences. This file is for Preview → user selection → Implement; never claim it already scheduled anything.
+
+Root required: format="sakura-plans", version=2 (version=1 only for legacy date_only/date_time), stable collection_id, collection_name, IANA timezone, plans array. Stable unique entry_id per entry; title required. IDs 1–120 chars, start alphanumeric, then alphanumeric/dot/underscore/hyphen. Titles ≤180, optional description ≤4000 plain-text chars.
+
+Exact types and fields:
+- date_only: required date YYYY-MM-DD, reminders; time omitted or null; optional repeat.
+- date_time: required date, time HH:mm, reminders; optional repeat.
+- timer: required timer={mode:"duration",value:positiveInteger,unit:"seconds"|"minutes"|"hours"|"days"} OR timer={mode:"target",date:YYYY-MM-DD,time:HH:mm[:ss]}. NO reminders, repeat, paused, root date/time, schedule. Duration starts at Implement, fixed target stays original; 1sec–366days. Do not convert one into the other.
+- repetitive calendar: required date, time HH:mm, schedule={mode:"weekly",weekdays:[1..7 unique],include_dates:[],exclude_dates:[],count:0} OR {mode:"dates",include_dates:[nonempty dates],exclude_dates:[],count:0}. Weekdays defaults all seven; include/exclude defaults empty; count defaults0. Selected-dates mode forbids weekdays. Include/exclude dates unique, real, disjoint, max1000 each. Empty weekdays need included dates. Count counts eligible occurrences including first; 0 unlimited. Root repeat forbidden. Optional paused boolean false, reminders default at-event. Keep in repetitive section.
+- repetitive elapsed interval: schedule={mode:"interval",value:positiveInteger,unit:seconds|minutes|hours|days,count:0}; no date/time or calendar fields. First occurrence one interval after Implement. Optional paused/reminders as above. 1sec–366days interval.
+- birthday: required date, NO time/paused/schedule. Optional repeat defaults yearly {unit:"years",every:1,count:0}; reminders defaults 3days-before, 1day-before, at. Default notification-only but customizable. Keep in birthdays section.
+
+Optional common fields for all: description, alert_mode="music" (music+vibration+notification) | "vibrate" (vibration+notification) | "notification"; sound="inherit"|"system"|"blossom"|"aurora"|"marimba"|"starlight"|"sunrise"|"pulse"; escalate boolean defaulttrue. Omitted alert_mode inherits settings except birthday notification default; sound defaultsinherit. No arbitrary URLs, custom sound paths, internal fields or settings.
+
+Reminder rows (all except timer): {when:"before"|"at"|"after",value:integer,unit:"days"|"hours"|"minutes"|"seconds",alert_mode:optionalMode}. Positive before/after; exactly0 at. JSON uses after with positive value, not negative numbers. 1–100 rows, ≤366days each direction, no duplicate instants across units. Each row can override its plan mode.
+Repeat (long-term/birthday only): required unit/every/count when object supplied. unit none|hours|days|weeks|months|years; every integer1..9999; count integer0..999999. none means one event; count0 means unlimited for repeating units. Long-term omitted repeat means one event. Use repetitive for calendar exceptions.
+
+Limits: ≤500 entries/1MiB; first calendar anchor/fixed target ≤366days ahead. Real dates and valid timezone; DST gaps reject and overlaps require earlier-offset user confirmation. Past targets remain past and unselected, no old-alarm floods. Preserve stable collection_id/entry_id across revisions. Unchanged imports skip; changes require review; no automatic deletes. Never include backups, permissions, HTML or scripts. Output complete valid JSON, using the guide’s mixed-all-types example when multiple types are requested.
+
+Reminder behavior: nonzero birthday offsets default to notification-only independently of the main alarm; other nonzero offsets inherit the main mode unless explicitly overridden. All nonzero reminders are Dismiss-only and cannot complete or snooze the main alarm. New editor plans except birthdays start with only the locked at-event main alarm; include additional JSON reminder rows only when requested.
+
+The enum notification means message-style notification with one short vibration, no alarm music, and Dismiss-only controls. Keep the same enum spelling.

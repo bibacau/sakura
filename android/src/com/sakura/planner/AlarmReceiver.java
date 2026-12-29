@@ -1,0 +1,3 @@
+package com.sakura.planner;
+import android.content.*;
+public class AlarmReceiver extends BroadcastReceiver {@Override public void onReceive(Context c,Intent intent){String action=intent.getAction();if("DISMISS_REMINDER".equals(action))Scheduler.dismissReminder(c,intent.getStringExtra("id"),intent.getIntExtra("index",0),intent.getStringExtra("eventKey"));else if("TICK".equals(action))Scheduler.fire(c);else if("MAINTENANCE".equals(action)){Scheduler.schedule(c);if(Store.unlocked(c))PlannerWidget.refresh(c);}else if("DONE".equals(action)||"DISMISS".equals(action)||"SNOOZE".equals(action))Scheduler.action(c,action,intent.getStringExtra("id"),intent.getIntExtra("index",0));}}

@@ -1,0 +1,43 @@
+{
+  "format": "sakura-plans",
+  "version": 1,
+  "collection_id": "before-at-after",
+  "collection_name": "before at after",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "entry_id": "assignment-review",
+      "type": "date_time",
+      "title": "Review assignment",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "before",
+          "value": 1,
+          "unit": "days"
+        },
+        {
+          "when": "before",
+          "value": 2,
+          "unit": "hours"
+        },
+        {
+          "when": "before",
+          "value": 30,
+          "unit": "minutes"
+        },
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        },
+        {
+          "when": "after",
+          "value": 10,
+          "unit": "seconds"
+        }
+      ]
+    }
+  ]
+}

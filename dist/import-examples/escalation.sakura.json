@@ -1,0 +1,40 @@
+{
+  "format": "sakura-plans",
+  "version": 1,
+  "collection_id": "escalation",
+  "collection_name": "escalation",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "entry_id": "assignment-review",
+      "type": "date_time",
+      "title": "Review assignment",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "escalate": true
+    },
+    {
+      "entry_id": "quiet-review",
+      "type": "date_time",
+      "title": "Quiet review",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "escalate": false,
+      "alert_mode": "notification"
+    }
+  ]
+}

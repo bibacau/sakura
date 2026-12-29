@@ -1,0 +1,12 @@
+(function(root,factory){const value=factory();if(typeof module==='object'&&module.exports)module.exports=value;else root.AppThemes=value;})(typeof globalThis!=='undefined'?globalThis:this,()=>{
+ const themes=[
+ {id:'sakura',name:'Sakura Midnight',description:'Midnight blue, soft purple and cherry blossom.',dark:true,font:'system',radius:16,bg:'#101326',panel:'#1a1d34',text:'#f4f0fc',muted:'#a5a5be',accent:'#f3b7d3',onAccent:'#292137',secondary:'#b6a3f6',line:'#393b55',input:'#14172a',soft:'#302940',nav:'#171a2f',track:'#34304d',success:'#a1d5c0',art:''},
+ {id:'graphite',name:'Graphite Pulse',description:'High-contrast charcoal with an electric lime pulse.',dark:true,font:'graphite',radius:8,bg:'#0c0f10',panel:'#151a1c',text:'#f6f8f6',muted:'#a9b2b7',accent:'#b5ff20',onAccent:'#142000',secondary:'#b5ff20',line:'#3f4b50',input:'#101517',soft:'#222d20',nav:'#0e1213',track:'#303b37',success:'#b5ff20',art:''},
+ {id:'moss',name:'Moss & Stone',description:'Ivory paper, moss green and warm sandstone.',dark:false,font:'serif',radius:22,bg:'#f6f0e3',panel:'#fffaf0',text:'#272d20',muted:'#646958',accent:'#50633f',onAccent:'#ffffff',secondary:'#95522e',line:'#c9c1aa',input:'#fffbf3',soft:'#e9e4d4',nav:'#fbf6ea',track:'#dcdcc9',success:'#4b672e',art:''},
+ {id:'cats',name:'Cozy Cats',description:'Sleepy cats, cream cushions and warm orange.',dark:false,font:'playful',radius:24,bg:'#fff5e7',panel:'#fffcf6',text:'#402317',muted:'#80604c',accent:'#ba4b0e',onAccent:'#ffffff',secondary:'#a3441c',line:'#e6c6a6',input:'#fffdf8',soft:'#f9e8d2',nav:'#fffaf0',track:'#f1e4d3',success:'#55723d',art:'themes/cozy-cats.png'},
+ {id:'forest',name:'Forest Friends',description:'Woodland animals, leafy greens and russet accents.',dark:false,font:'playful',radius:24,bg:'#f4eedb',panel:'#fffaee',text:'#26392b',muted:'#657057',accent:'#9c431f',onAccent:'#ffffff',secondary:'#476037',line:'#c6c6a8',input:'#fffdf5',soft:'#e7e6cf',nav:'#faf6e8',track:'#dfe1c5',success:'#486833',art:'themes/forest-friends.png'},
+ {id:'ocean',name:'Ocean Buddies',description:'Penguin, seal and whale friends in a bright aqua world.',dark:false,font:'playful',radius:24,bg:'#e7faff',panel:'#fcffff',text:'#093b57',muted:'#426c80',accent:'#bd431f',onAccent:'#ffffff',secondary:'#007b99',line:'#9dd7e3',input:'#ffffff',soft:'#d6f2f8',nav:'#f7feff',track:'#b3e4ec',success:'#136e69',art:'themes/ocean-buddies.png'}
+ ];
+ function get(id){return themes.find(t=>t.id===id)||themes[0];}
+ return {themes,get};
+});

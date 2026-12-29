@@ -1,0 +1,129 @@
+{
+  "format": "sakura-plans",
+  "version": 1,
+  "collection_id": "every-sound",
+  "collection_name": "every sound",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "entry_id": "sound-inherit",
+      "type": "date_time",
+      "title": "Sound: inherit",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "inherit"
+    },
+    {
+      "entry_id": "sound-system",
+      "type": "date_time",
+      "title": "Sound: system",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "system"
+    },
+    {
+      "entry_id": "sound-blossom",
+      "type": "date_time",
+      "title": "Sound: blossom",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "blossom"
+    },
+    {
+      "entry_id": "sound-aurora",
+      "type": "date_time",
+      "title": "Sound: aurora",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "aurora"
+    },
+    {
+      "entry_id": "sound-marimba",
+      "type": "date_time",
+      "title": "Sound: marimba",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "marimba"
+    },
+    {
+      "entry_id": "sound-starlight",
+      "type": "date_time",
+      "title": "Sound: starlight",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "starlight"
+    },
+    {
+      "entry_id": "sound-sunrise",
+      "type": "date_time",
+      "title": "Sound: sunrise",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "sunrise"
+    },
+    {
+      "entry_id": "sound-pulse",
+      "type": "date_time",
+      "title": "Sound: pulse",
+      "date": "2026-12-01",
+      "time": "14:30",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "sound": "pulse"
+    }
+  ]
+}

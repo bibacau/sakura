@@ -1,0 +1,37 @@
+{
+  "format": "sakura-plans",
+  "version": 2,
+  "collection_id": "v2-date-only",
+  "collection_name": "Sakura · every type",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "title": "A little plan",
+      "description": "Plain-text private notes.",
+      "alert_mode": "music",
+      "sound": "blossom",
+      "escalate": true,
+      "entry_id": "date-only",
+      "type": "date_only",
+      "date": "2026-11-30",
+      "reminders": [
+        {
+          "when": "before",
+          "value": 1,
+          "unit": "days",
+          "alert_mode": "notification"
+        },
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ],
+      "repeat": {
+        "unit": "none",
+        "every": 1,
+        "count": 0
+      }
+    }
+  ]
+}

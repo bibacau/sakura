@@ -1,0 +1,22 @@
+{
+  "format": "sakura-plans",
+  "version": 1,
+  "collection_id": "minimal-date-only",
+  "collection_name": "minimal date only",
+  "timezone": "Asia/Kuala_Lumpur",
+  "plans": [
+    {
+      "entry_id": "submission",
+      "type": "date_only",
+      "title": "Submit essay",
+      "date": "2026-12-01",
+      "reminders": [
+        {
+          "when": "at",
+          "value": 0,
+          "unit": "seconds"
+        }
+      ]
+    }
+  ]
+}

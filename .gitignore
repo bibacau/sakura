@@ -1,0 +1,7 @@
+android/build/
+*.keystore
+*.jks
+node_modules/
+/Sakura-*.apk
+*.idsig
+.openai/local/
